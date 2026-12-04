@@ -1,2 +1,2 @@
-pandas==1.2.4
-telegram_send==0.25
+pandas==2.2.3
+telegram-send==0.39.2

@@ -32,14 +32,16 @@ while True:
                 t_time[whale] = last_time
                 amount[whale] = last_amount
                 
-                if int(last_amount) > 0:
-                    direction = "accumulating"
-                elif int(last_amount) < 0:
-                    direction = "dumping"
+                if last_amount > 0:
+                    direction = "receiving"
+            elif last_amount < 0:
+                direction = "sending"
+            else:
+                direction = "net zero"
 
-                btc_amount = int((float(abs(last_amount))/100000000))
-                print(f'{whale} is {direction} {btc_amount} BTC')
-                telegram_send.send(messages=[f'Whale Alert: {whale} is {direction} {btc_amount} BTC'])
+            btc_amount = abs(last_amount) / 100_000_000
+            print(f'{whale} is {direction} {btc_amount} BTC')
+            telegram_send.send(messages=[f'Whale Alert: {whale} is {direction} {btc_amount:.8f} BTC'])
 
             time.sleep(15)
 
