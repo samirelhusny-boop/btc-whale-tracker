@@ -3,6 +3,7 @@ import time
 from datetime import timezone
 import datetime
 import telegram_send
+import asyncio
 
 btc_addresses = {
     '#3': '1P5ZEDWTKTFGxQjZphgWPQUpe554WKDfHQ',
@@ -40,8 +41,8 @@ while True:
                 direction = "net zero"
 
             btc_amount = abs(last_amount) / 100_000_000
-            print(f'{whale} is {direction} {btc_amount} BTC')
-            telegram_send.send(messages=[f'Whale Alert: {whale} is {direction} {btc_amount:.8f} BTC'])
+            print(f'{whale} is {direction} {btc_amount:.8f} BTC')
+            asyncio.run(telegram_send.send(messages=[f'Whale Alert: {whale} is {direction} {btc_amount:.8f} BTC']))
 
             time.sleep(15)
 
@@ -52,6 +53,6 @@ while True:
     minutes  = ((now - midnight).seconds) // 60
 
     if (minutes % 60) == 0:
-        telegram_send.send(messages=['Whale watcher checking in.'])    
+        asyncio.run(telegram_send.send(messages=['Whale watcher checking in.']))    
         time.sleep(60)
         check_again = True
