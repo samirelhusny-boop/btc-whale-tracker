@@ -1,1 +1,0 @@
-print("Laboratorio de desenvolvimento")
